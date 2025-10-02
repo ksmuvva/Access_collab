@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Website Example - Best Practices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #ffffff;
+            color: #333333;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* High contrast */
+        .button {
+            background: #0066cc;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button:hover,
+        .button:focus {
+            background: #0052a3;
+            outline: 3px solid #ffbf47;
+            outline-offset: 2px;
+        }
+
+        /* Focus indicators */
+        a:focus,
+        button:focus,
+        input:focus {
+            outline: 3px solid #ffbf47;
+            outline-offset: 2px;
+        }
+
+        /* Good contrast text */
+        .text-good {
+            color: #333333;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header with proper structure -->
+    <header role="banner">
+        <h1>Accessible Website</h1>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content with proper landmark -->
+    <main id="main-content" role="main">
+        <article>
+            <!-- Proper heading hierarchy -->
+            <h2>Welcome to Our Accessible Site</h2>
+
+            <p class="text-good">
+                This page demonstrates accessibility best practices according to WCAG 2.2 guidelines.
+            </p>
+
+            <!-- Image with descriptive alt text -->
+            <img src="team-photo.jpg"
+                 alt="Team of five people collaborating around a computer in an office setting"
+                 width="600"
+                 height="400">
+
+            <!-- Proper heading hierarchy continues -->
+            <h3>Key Features</h3>
+
+            <ul>
+                <li>Proper heading hierarchy</li>
+                <li>Descriptive alt text for images</li>
+                <li>Good color contrast (4.5:1 minimum)</li>
+                <li>Keyboard accessible navigation</li>
+                <li>ARIA landmarks for screen readers</li>
+            </ul>
+
+            <!-- Form with proper labels -->
+            <h3>Contact Form</h3>
+
+            <form action="/submit" method="post">
+                <!-- Labels properly associated with inputs -->
+                <div>
+                    <label for="name">Full Name:</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           required
+                           aria-required="true">
+                </div>
+
+                <div>
+                    <label for="email">Email Address:</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required
+                           aria-required="true">
+                </div>
+
+                <div>
+                    <label for="message">Message:</label>
+                    <textarea id="message"
+                              name="message"
+                              rows="4"
+                              required
+                              aria-required="true"></textarea>
+                </div>
+
+                <!-- Button with descriptive text -->
+                <button type="submit" class="button">
+                    Send Message
+                </button>
+            </form>
+
+            <!-- Decorative image marked correctly -->
+            <img src="decorative-border.png"
+                 alt=""
+                 role="presentation">
+        </article>
+    </main>
+
+    <!-- Aside with proper landmark -->
+    <aside role="complementary">
+        <h2>Additional Resources</h2>
+
+        <!-- Links with descriptive text -->
+        <ul>
+            <li><a href="/accessibility-statement">Accessibility Statement</a></li>
+            <li><a href="/wcag-guide">WCAG 2.2 Guidelines</a></li>
+            <li><a href="/keyboard-shortcuts">Keyboard Shortcuts</a></li>
+        </ul>
+    </aside>
+
+    <!-- Footer with proper landmark -->
+    <footer role="contentinfo">
+        <p>&copy; 2025 Accessible Website. All rights reserved.</p>
+
+        <!-- Social media with descriptive labels -->
+        <nav aria-label="Social media">
+            <a href="https://twitter.com/example"
+               aria-label="Follow us on Twitter">
+                <svg width="24" height="24" aria-hidden="true" focusable="false">
+                    <title>Twitter icon</title>
+                    <!-- SVG content -->
+                </svg>
+            </a>
+        </nav>
+    </footer>
+</body>
+</html>

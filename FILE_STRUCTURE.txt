@@ -1,0 +1,79 @@
+accessibility-mcp-poc/
+│
+├── README.md                          # Main project documentation
+├── PROJECT_STATUS.md                  # Detailed progress tracking
+├── PHASE_1_2_SUMMARY.md              # Phase 1 & 2 completion summary
+├── FILE_STRUCTURE.txt                 # This file
+├── .env.example                       # Environment configuration template
+├── .gitignore                         # Git ignore rules
+│
+├── mcp_server/                        # MCP Server Implementation
+│   ├── __init__.py                   # Package initializer
+│   ├── server.py                     # Main MCP server (195 lines)
+│   ├── run_server.py                 # Server startup script
+│   ├── requirements.txt              # Python dependencies
+│   ├── pyproject.toml                # Package configuration
+│   │
+│   ├── tools/                        # Accessibility Checking Tools
+│   │   ├── __init__.py              # Tools package init
+│   │   ├── text_alternatives.py     # WCAG 1.1.1 checker (160 lines)
+│   │   ├── keyboard_accessible.py   # WCAG 2.1.x checker (160 lines)
+│   │   ├── distinguishable.py       # WCAG 1.4.x checker (210 lines)
+│   │   ├── navigable.py             # WCAG 2.4.x checker (160 lines)
+│   │   └── report_generator.py      # Comprehensive reporter (280 lines)
+│   │
+│   └── utils/                        # Helper Utilities
+│       ├── __init__.py              # Utils package init
+│       ├── wcag_guidelines.py       # WCAG 2.2 reference (220 lines)
+│       └── browser_helper.py        # Browser automation (130 lines)
+│
+├── agent/                            # CLI Agent (Phase 3)
+│   └── requirements.txt             # Agent dependencies (prepared)
+│
+├── tests/                            # Test Suite
+│   └── test_tools.py                # Tool tests (200 lines)
+│
+├── examples/                         # Sample Files
+│   └── sample.html                  # Test HTML with issues
+│
+└── docs/                            # Documentation
+    └── TOOL_REFERENCE.md            # Comprehensive tool guide
+
+═══════════════════════════════════════════════════════════
+
+SUMMARY:
+--------
+Total Directories:  7
+Total Files:        23
+Total Lines:        ~1,715 (code only)
+
+KEY FILES:
+----------
+✅ server.py              - MCP server implementation
+✅ text_alternatives.py   - Text alternatives tool
+✅ keyboard_accessible.py - Keyboard accessibility tool
+✅ distinguishable.py     - Color/contrast tool
+✅ navigable.py           - Navigation/structure tool
+✅ report_generator.py    - Report aggregator
+✅ wcag_guidelines.py     - WCAG 2.2 database
+✅ browser_helper.py      - Selenium wrapper
+✅ test_tools.py          - Test suite
+
+DOCUMENTATION:
+--------------
+📄 README.md              - Main documentation
+📄 PROJECT_STATUS.md      - Progress tracking
+📄 PHASE_1_2_SUMMARY.md   - Achievement summary
+📄 TOOL_REFERENCE.md      - Tool quick reference
+📄 FILE_STRUCTURE.txt     - This file
+
+═══════════════════════════════════════════════════════════
+
+PHASE STATUS:
+-------------
+✅ Phase 1: MCP Server Foundation      - COMPLETE
+✅ Phase 2: Tool Implementation        - COMPLETE
+⏳ Phase 3: CLI Agent                  - PENDING
+⏳ Phase 4: Testing & Polish           - PENDING
+
+═══════════════════════════════════════════════════════════

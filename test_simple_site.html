@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page for Accessibility</title>
+</head>
+<body>
+    <h1>Welcome to Test Page</h1>
+    
+    <!-- Missing alt text - accessibility violation -->
+    <img src="test.jpg">
+    
+    <!-- Low contrast - accessibility violation -->
+    <p style="color: #ccc; background-color: #fff;">
+        This text has poor contrast
+    </p>
+    
+    <!-- Missing label - accessibility violation -->
+    <input type="text" placeholder="Enter name">
+    
+    <button>Click Me</button>
+    
+    <a href="#nowhere">Link without proper context</a>
+</body>
+</html>

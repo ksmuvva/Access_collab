@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Page for Accessibility Testing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .low-contrast {
+            color: #888;
+            background: #aaa;
+        }
+        .header {
+            background: #333;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Accessibility Test Page</h1>
+    </div>
+
+    <main>
+        <!-- Missing alt text -->
+        <img src="logo.png" width="200">
+
+        <!-- Good: Has alt text -->
+        <img src="icon.png" alt="Company logo" width="100">
+
+        <!-- Low contrast issue -->
+        <p class="low-contrast">This text has poor contrast ratio</p>
+
+        <!-- Missing label -->
+        <input type="text" placeholder="Enter your name">
+
+        <!-- Good: Has label -->
+        <label for="email">Email:</label>
+        <input type="email" id="email">
+
+        <!-- Missing button text -->
+        <button></button>
+
+        <!-- Good: Has button text -->
+        <button>Submit</button>
+
+        <!-- Empty link -->
+        <a href="/page"></a>
+
+        <!-- Good: Has link text -->
+        <a href="/contact">Contact Us</a>
+
+        <!-- Wrong heading order (skips h2) -->
+        <h1>Main Title</h1>
+        <h3>Subsection</h3>
+
+        <!-- Good: Proper heading hierarchy -->
+        <h2>Section Title</h2>
+        <h3>Subsection</h3>
+    </main>
+</body>
+</html>

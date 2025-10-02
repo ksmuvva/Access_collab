@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Reports
+reports/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (for Pa11y)
+node_modules/
+package-lock.json
+
+# Invalid files
+nul

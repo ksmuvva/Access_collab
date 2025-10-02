@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyboard Accessibility Issues</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        /* No focus indicator */
+        .no-focus:focus {
+            outline: none;
+        }
+
+        /* Hidden content that's still focusable */
+        .hidden-but-focusable {
+            position: absolute;
+            left: -9999px;
+        }
+
+        /* Keyboard trap */
+        .trap-container {
+            border: 2px solid red;
+            padding: 10px;
+        }
+    </style>
+    <script>
+        // Keyboard trap example
+        function trapFocus(e) {
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                document.getElementById('trap-input').focus();
+            }
+        }
+
+        // Positive tabindex breaks natural order
+        function setupTabIndexIssues() {
+            // Tab order will be: 3 -> 2 -> 1 -> natural order
+            // This is confusing for keyboard users
+        }
+    </script>
+</head>
+<body>
+    <h1>Keyboard Accessibility Issues</h1>
+
+    <h2>Issue 1: No Skip Links</h2>
+    <p>No way to skip repetitive navigation</p>
+
+    <nav>
+        <a href="#link1">Link 1</a>
+        <a href="#link2">Link 2</a>
+        <a href="#link3">Link 3</a>
+        <a href="#link4">Link 4</a>
+        <a href="#link5">Link 5</a>
+    </nav>
+
+    <h2>Issue 2: No Focus Indicators</h2>
+    <button class="no-focus">
+        Button with no focus outline
+    </button>
+
+    <input type="text" class="no-focus" placeholder="Input with no focus indicator">
+
+    <h2>Issue 3: Incorrect Tab Order (Positive tabindex)</h2>
+    <input type="text" tabindex="3" placeholder="Third (wrong!)">
+    <input type="text" tabindex="2" placeholder="Second (confusing!)">
+    <input type="text" tabindex="1" placeholder="First (bad practice!)">
+    <input type="text" placeholder="Actually comes last">
+
+    <h2>Issue 4: Non-focusable Interactive Elements</h2>
+    <div onclick="alert('Clicked')">
+        Click me (but not keyboard accessible)
+    </div>
+
+    <span onclick="alert('Also clicked')">
+        Another clickable span without keyboard support
+    </span>
+
+    <h2>Issue 5: Hidden Content Still Focusable</h2>
+    <button aria-hidden="true">
+        Hidden but still focusable button
+    </button>
+
+    <div class="hidden-but-focusable">
+        <a href="#">Hidden link that can still receive focus</a>
+    </div>
+
+    <h2>Issue 6: Keyboard Trap</h2>
+    <div class="trap-container">
+        <p>Warning: This input traps keyboard focus!</p>
+        <input type="text" id="trap-input" onkeydown="trapFocus(event)"
+               placeholder="Try pressing Tab...">
+    </div>
+
+    <h2>Issue 7: Missing Landmarks</h2>
+    <p>No ARIA landmarks or semantic HTML5 elements for navigation</p>
+
+    <h2>Issue 8: Inaccessible Custom Controls</h2>
+    <div style="width: 100px; height: 30px; background: #ccc; cursor: pointer;"
+         onclick="alert('Custom button')">
+        Custom Button (no role, no keyboard support)
+    </div>
+
+    <h2>Issue 9: Access Keys Conflicts</h2>
+    <button accesskey="s">Save</button>
+    <button accesskey="s">Submit (same access key!)</button>
+
+    <h2>Issue 10: Negative Tabindex Without Purpose</h2>
+    <button tabindex="-1">
+        Button removed from tab order for no good reason
+    </button>
+</body>
+</html>
